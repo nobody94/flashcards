@@ -1,9 +1,13 @@
+// Khi deploy, giao diện và server ở hai địa chỉ khác nhau: đặt VITE_API_URL (ví dụ https://ten-ban.onrender.com).
+// Để trống thì gọi cùng địa chỉ (lúc phát triển, Vite chuyển /api sang server).
+const BASE = String(import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 async function request(url, options) {
   let res;
   try {
-    res = await fetch(url, options);
+    res = await fetch(BASE + url, options);
   } catch {
-    throw new Error('Không kết nối được server. Hãy chạy npm run dev.');
+    throw new Error('Không kết nối được server. Hãy kiểm tra server đã chạy chưa.');
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Có lỗi xảy ra');
